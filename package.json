@@ -1,0 +1,24 @@
+{
+  "name": "map-processes",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mauroraya-gbmtech/map-processes.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mauroraya-gbmtech/map-processes/issues"
+  },
+  "homepage": "https://github.com/mauroraya-gbmtech/map-processes#readme",
+  "dependencies": {
+    "@aws-sdk/client-elastic-load-balancing-v2": "^3.913.0",
+    "@aws-sdk/credential-providers": "^3.913.0"
+  }
+}
