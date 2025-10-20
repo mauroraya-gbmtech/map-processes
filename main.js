@@ -7,11 +7,39 @@ import {
   DescribeListenersCommand,
   DescribeRulesCommand
 } from "@aws-sdk/client-elastic-load-balancing-v2";
+import process from "process";
 
-const region = "us-east-1";
-const client = new ElasticLoadBalancingV2Client({ region });
+const args = Object.fromEntries(
+  process.argv.slice(2).map(arg => {
+    const [key, value] = arg.replace(/^--/, "").split("=");
+    return [key, value];
+  })
+);
 
-const instanceId = "i-02efaf73d676f0fc8";
+if (!args["access-key"]) {
+  console.error("❌ Missing required argument: --access-key");
+  process.exit(1);
+}
+
+if (!args["secret-key"]) {
+  console.error("❌ Missing required argument: --secret-key");
+  process.exit(1);
+}
+
+if (!args["instance-id"]) {
+  console.error("❌ Missing required argument: --instance-id");
+  process.exit(1);
+}
+
+const client = new ElasticLoadBalancingV2Client({
+  region: "us-east-1",
+  credentials: {
+    accessKeyId: args["access-key"],
+    secretAccessKey: args["secret-key"],
+  },
+});
+
+const instanceId = args["instance-id"];
 
 (async () => {
   const totalStart = performance.now();
@@ -20,7 +48,9 @@ const instanceId = "i-02efaf73d676f0fc8";
 
   const ports = output
     .trim()
-    .split('\n');
+    .split('\n')
+    .map(p => Number(p))
+    .filter(Boolean);
 
   const { TargetGroups = [] } = await client.send(
     new DescribeTargetGroupsCommand()
