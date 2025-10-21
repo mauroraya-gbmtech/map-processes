@@ -1,5 +1,9 @@
+## Uso
+
 ```bash
 node main.js \
-  --access-key=<YOUR_AWS_ACCESS_KEY> \
-  --secret-key=<YOUR_AWS_SECRET_KEY> \
-  --instance-id=<EC2_INSTANCE_ID>
+  --accessKeyId=<YOUR_AWS_ACCESS_KEY> \
+  --secretAccessKey=<YOUR_AWS_SECRET_KEY> \
+  --instanceId=<EC2_INSTANCE_ID> \
+  --instanceName=<EC2_INSTANCE_NAME>
+```
